@@ -1,0 +1,170 @@
+/* Google Fonts - must be FIRST before any @tailwind */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Smooth scroll & base ─── */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #f8f9ff;
+  color: #0d1c2e;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Glass card effect ─── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* ─── Material Icons ─── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ─── Scroll reveal animations ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Primary button ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #004cca 0%, #0062ff 100%);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: 'Manrope', sans-serif;
+  box-shadow: 0 6px 24px rgba(0, 76, 202, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 36px rgba(0, 76, 202, 0.45);
+  transform: translateY(-2px);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ─── Outline button ─── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #004cca;
+  color: #004cca;
+  padding: 11px 22px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'Manrope', sans-serif;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  background: transparent;
+  outline: none;
+}
+.btn-outline:hover {
+  background: #004cca;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 76, 202, 0.3);
+}
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+/* ─── Service card hover ─── */
+.service-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0, 76, 202, 0.12);
+}
+
+/* ─── Expert card image zoom ─── */
+.expert-card img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.expert-card:hover img {
+  transform: scale(1.06);
+}
+
+/* ─── Scrollbar hide ─── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Nav underline hover ─── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #004cca;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─── Mobile menu slide-down ─── */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobile-menu-enter {
+  animation: slideDown 0.25s ease-out forwards;
+}
+
+/* ─── Hero gradient background ─── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 50%, rgba(180, 197, 255, 0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(98, 250, 227, 0.12) 0%, transparent 60%),
+    #f8f9ff;
+}
+
+/* ─── Telegram CTA pulse ring ─── */
+@keyframes telegramPulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(0, 76, 202, 0.25), 0 0 0 0 rgba(0, 76, 202, 0.4); }
+  50%       { box-shadow: 0 6px 24px rgba(0, 76, 202, 0.25), 0 0 0 12px rgba(0, 76, 202, 0); }
+}
+.telegram-pulse {
+  animation: telegramPulse 2.5s ease-in-out infinite;
+}
